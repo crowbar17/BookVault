@@ -1,76 +1,56 @@
-Java Library Management System
+Library Management System (CLI)
 
-A complete Library Management System built using Java 21, JDBC, MySQL, DAO Layer Architecture, and Maven.
-This project demonstrates real backend development skills 
+A console-based library management system built with Java 21, JDBC, and MySQL.
 
-Features
-Book Management
+I built this to practice structuring a backend application from scratch without frameworks like Spring Boot or Hibernate—just raw SQL, a DAO layer for database queries, and a service layer to keep business logic separate from the console UI.
 
-Add books (title, author, year)
+What It Does:
 
-View all books
+- Books: Add books, list the full catalog, search by title or author, and track availability (Available / Issued).
+- Users: Register users (name and email), view user details, and verify a user exists before issuing a book.
+- Loans: Issue and return books, block double-issuing an already loaned book, and log issue/return timestamps.
 
-Search books by title/author
+Tech Stack:
 
-Book availability status: Available / Issued
+- Java 21
+- MySQL 8
+- JDBC (raw SQL, no ORM)
+- Maven
+- Docker (optional, for running MySQL locally)
 
-User Management
+Project Structure:
 
-Add new users (name + email)
-
-View user details
-
-Validate user before issuing books
-
-Issue / Return System
-
-Issue a book to a user
-
-Prevent issuing the same book twice
-
-Return issued books
-
-Track active loans (issued date, return date)
-
-🗄 Database Integration (MySQL)
-
-Dockerized MySQL support
-
-JDBC connectivity
-
-Proper relational schema
-
-Foreign key relationships
-
-Project Architecture (DAO Design Pattern)
-src
- └── main/java/org/example
-      ├── db
-      │    └── DBConnection.java
-      ├── dao
-      │    ├── BookDAO.java
-      │    ├── UserDAO.java
-      │    └── LoanDAO.java
-      ├── model
-      │    ├── Book.java
-      │    ├── User.java
-      │    └── LoanRecord.java
-      ├── service
-      │    └── LibraryService.java
-      └── Main.java
+src/main/java/org/example
+├── db/
+│   └── DBConnection.java     # JDBC connection setup
+├── dao/
+│   ├── BookDAO.java          # SQL queries for books
+│   ├── UserDAO.java          # SQL queries for users
+│   └── LoanDAO.java          # SQL queries for loans
+├── model/
+│   ├── Book.java
+│   ├── User.java
+│   └── LoanRecord.java
+├── service/
+│   └── LibraryService.java   # Validation and issue/return rules
+└── Main.java                 # Console menu
 
 
-This follows an industry-standard layered architecture:
+Getting Started
 
-Model Layer → Structures data
+1. Start MySQL
 
-DAO Layer → Handles SQL logic
+You can use a local MySQL installation or spin up a quick Docker container:
 
-Service Layer → Business logic
+docker run --name library-mysql \
+  -e MYSQL_ROOT_PASSWORD=your_password \
+  -p 3306:3306 -d mysql:latest
 
-Main → Console UI
 
-🗄 Database Schema (MySQL)
+2. Set Up the Database
+
+Run the following SQL in MySQL Workbench, DBeaver, or the MySQL CLI:
+
 CREATE DATABASE library_db;
 USE library_db;
 
@@ -98,33 +78,20 @@ CREATE TABLE loans (
     FOREIGN KEY (book_id) REFERENCES books(id)
 );
 
-JDBC Configuration
 
-Update credentials in DBConnection.java:
+3. Configure Database Credentials
+
+Update the connection details in src/main/java/org/example/db/DBConnection.java:
 
 private static final String URL =
     "jdbc:mysql://localhost:3306/library_db?useSSL=false&allowPublicKeyRetrieval=true";
 private static final String USER = "root";
 private static final String PASSWORD = "your_password";
 
-How to Run the Project
-1️Start MySQL (Docker example)
-docker run --name mysql \
--e MYSQL_ROOT_PASSWORD=ankit@123 \
--p 3306:3306 -d mysql:latest
 
-2️Apply SQL Schema
+4. Run the App
 
-Import the SQL commands above using DBeaver / MySQL Workbench.
-
-3️Run the Project
-
-Inside IntelliJ IDEA:
-
-Run → Main.java
-
-
-You will see:
+Open the project in IntelliJ IDEA, let Maven load the dependencies, and run Main.java.
 
 === Library Management System ===
 1. Add Book
@@ -135,34 +102,3 @@ You will see:
 6. Return Book
 7. View Active Loans
 8. Exit
-
-Why This Project Is Strong for Interviews
-
-This project demonstrates:
-
-Core Java (OOP, Classes, Objects, Inheritance, Encapsulation)
-
-JDBC Database Connectivity
-
-MySQL RDBMS Design
-
-DAO + Service Architecture
-
-Error handling & Input validation
-
-CRUD operations
-
-Real-world issue/return system logic
-
-Docker usage
-
-Clean folder structure
-
-
-License
-
-This project is licensed under the MIT License.
-
-⭐ Show Support
-
-If this project helped you, please ⭐ star the repo!
